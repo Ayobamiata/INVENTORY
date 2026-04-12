@@ -35,3 +35,22 @@ exports.sellProduct = async (req, res) => {
 
   res.json({ msg: 'Product sold', product });
 };
+
+
+// --------------------------A SINGLE PRODUCT-------------------------------------
+exports.getSingleProduct = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const product = await Product.findById(id);
+
+    if (!product) {
+      return res.status(404).json({ msg: 'Product not found' });
+    }
+
+    res.json(product);
+
+  } catch (error) {
+    res.status(500).json({ msg: error.message });
+  }
+};
