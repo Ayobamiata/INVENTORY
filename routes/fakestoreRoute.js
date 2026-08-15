@@ -1,5 +1,5 @@
 
-const fakeStoreController = require('../controllers/fakeStoreController');
+const fakeStoreController = require('../controllers/fakestoreController');
 
 const express = require('express');
 const router = express.Router();

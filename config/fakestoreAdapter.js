@@ -11,7 +11,6 @@ const apiClient = axios.create({
     }
 })
 
-
 //get all products
 
 exports.getAllProducts = async (req,res) => {
@@ -23,7 +22,6 @@ exports.getAllProducts = async (req,res) => {
         res.status(500).json({ error: 'Failed to fetch products' });
     }
 }
-
 
 //get single product   
 exports.getSingleProducts = async (req,res) => {
