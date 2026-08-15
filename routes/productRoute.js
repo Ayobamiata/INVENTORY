@@ -1,6 +1,9 @@
 
+const upload = require('../middleware/cloudinary');
+
 const express = require('express');
 const router = express.Router();
+const productController = require('../controllers/productController.js')
 
 const auth = require('../middleware/authMiddleware');
 const role = require('../middleware/roleMiddleware');
@@ -13,7 +16,6 @@ const {
 } = require('../controllers/productController');
 
 
-module.exports = router;
 
 // --------------------------------------------
 // To allow Admin to CREATE
@@ -28,3 +30,13 @@ router.get('/:id',auth,getSingleProduct)
 
 // To allow Sales to sell
 router.patch('/:id/sell', auth, role('sales'),sellProduct);
+// router.patch('/:id/upload',productController.updateProductImage)
+
+router.patch('/:id/upload',upload.single('Imageurl'),productController.updateProductImage);
+
+router.post('/createproductwithemail', upload.single('Imageurl'),productController.createProductwithEmail);
+
+
+module.exports = router;
+
+
