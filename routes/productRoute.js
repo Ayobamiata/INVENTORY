@@ -184,8 +184,10 @@ router.patch('/:id/sell', auth, role('sales'), sellProduct);
  *       401:
  *         description: Unauthorized
  */
+
 router.patch(
   '/:id/upload',
+  auth,
   upload.single('Imageurl'),
   productController.updateProductImage
 );
