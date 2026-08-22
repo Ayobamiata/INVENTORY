@@ -9,11 +9,11 @@ const fakeStoreRoute = require('./routes/fakestoreRoute');
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('Inventory API is running');
-});
+// app.get('/', (req, res) => {
+//   res.send('Inventory API is running');
+// });
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/products', require('./routes/productRoute'));
